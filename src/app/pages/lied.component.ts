@@ -1,5 +1,6 @@
 import { Component, output } from '@angular/core';
 import { SpeakButtonComponent } from '../components/speak-button.component';
+import { CopyButtonComponent } from '../components/copy-button.component';
 import { WEHWEH_LIED } from '../data/dialogs';
 import { ILLNESSES } from '../data/vocabulary';
 import { TtsService } from '../services/tts.service';
@@ -7,7 +8,7 @@ import { TtsService } from '../services/tts.service';
 @Component({
   selector: 'app-lied',
   standalone: true,
-  imports: [SpeakButtonComponent],
+  imports: [SpeakButtonComponent, CopyButtonComponent],
   template: `
     <div class="page">
       <h2>Das Wehweh-Lied</h2>
@@ -60,6 +61,7 @@ import { TtsService } from '../services/tts.service';
 
       <div class="controls">
         <app-speak-button [text]="fullSongText" [showLabel]="true" />
+        <app-copy-button [text]="fullSongTextForCopy" />
       </div>
 
       <h3 class="section-title">Болести и симптоми</h3>
@@ -146,6 +148,8 @@ import { TtsService } from '../services/tts.service';
     .controls {
       display: flex;
       justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
       margin-bottom: 2rem;
     }
 
@@ -213,6 +217,21 @@ export class LiedComponent {
       ...this.song.refrain.map(l => l.german),
       ...this.song.finale.map(l => l.german),
     ].join('. ');
+  }
+
+  get fullSongTextForCopy(): string {
+    return `Vers 1:
+${this.song.verse1.map(l => l.german).join('\n')}
+
+Refrain:
+${this.song.refrain.map(l => l.german).join('\n')}
+
+Vers 2:
+${this.song.verse2.map(l => l.german).join('\n')}
+
+Refrain + Finale:
+${this.song.refrain.map(l => l.german).join('\n')}
+${this.song.finale.map(l => l.german).join('\n')}`;
   }
 
   constructor(private tts: TtsService) {}

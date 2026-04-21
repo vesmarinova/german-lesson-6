@@ -6,7 +6,16 @@ import { DIRECTION_STEPS } from '../data/games';
 interface DirectionStep {
   instruction: string;
   correct: string;
+  bulgarian: string;
 }
+
+const STEPS_WITH_TRANSLATION: DirectionStep[] = [
+  { instruction: 'Geh geradeaus bis zur Kirche.', correct: 'straight', bulgarian: 'Върви направо до църквата.' },
+  { instruction: 'An der Ampel überquere die Straße.', correct: 'cross', bulgarian: 'На светофара пресечи улицата.' },
+  { instruction: 'Geh nach rechts.', correct: 'right', bulgarian: 'Върви надясно.' },
+  { instruction: 'Geh geradeaus bis zum Schwimmbad.', correct: 'straight', bulgarian: 'Върви направо до басейна.' },
+  { instruction: 'Das Krankenhaus ist gegenüber dem Schwimmbad.', correct: 'arrive', bulgarian: 'Болницата е срещу басейна.' },
+];
 
 @Component({
   selector: 'app-direction-nav',
@@ -14,7 +23,7 @@ interface DirectionStep {
   template: `
     <div class="game">
       <div class="header">
-        <h2>Direction Navigator</h2>
+        <h2>Навигатор</h2>
         <div class="stats">
           <span class="score">{{ gameService.score() }} pts</span>
           <span class="progress">{{ currentStep() + 1 }}/{{ steps.length }}</span>
@@ -22,44 +31,104 @@ interface DirectionStep {
       </div>
 
       @if (!gameOver()) {
-        <div class="map-container">
-          <div class="map">
-            <div class="location start" [class.visited]="currentStep() > 0">Bahnhof</div>
-            <div class="path" [class.active]="currentStep() >= 0"></div>
-            <div class="location" [class.visited]="currentStep() > 1">Kirche</div>
-            <div class="path" [class.active]="currentStep() >= 2"></div>
-            <div class="location" [class.visited]="currentStep() > 2">Ampel</div>
-            <div class="path" [class.active]="currentStep() >= 3"></div>
-            <div class="location" [class.visited]="currentStep() > 3">Schwimmbad</div>
-            <div class="path" [class.active]="currentStep() >= 4"></div>
-            <div class="location end" [class.visited]="currentStep() >= 4">Krankenhaus</div>
+        <div class="scenario">
+          <div class="scenario-header">
+            <span class="emoji">🗺️</span>
+            <span>Намираш се на гарата (Bahnhof).<br>Трябва да стигнеш до болницата (Krankenhaus).</span>
+          </div>
+        </div>
+
+        <div class="visual-map">
+          <div class="map-row">
+            <div class="place" [class.current]="currentStep() === 0" [class.visited]="currentStep() > 0">
+              🚂 Bahnhof
+            </div>
+            <div class="arrow" [class.done]="currentStep() > 0">→</div>
+            <div class="place" [class.current]="currentStep() === 1" [class.visited]="currentStep() > 1">
+              ⛪ Kirche
+            </div>
+            <div class="arrow" [class.done]="currentStep() > 1">→</div>
+            <div class="place" [class.current]="currentStep() === 2" [class.visited]="currentStep() > 2">
+              🚦 Ampel
+            </div>
+          </div>
+          <div class="map-row">
+            <div class="place goal" [class.current]="currentStep() >= 4" [class.visited]="gameOver()">
+              🏥 Krankenhaus
+            </div>
+            <div class="arrow" [class.done]="currentStep() > 3">←</div>
+            <div class="place" [class.current]="currentStep() === 4" [class.visited]="currentStep() > 3">
+              🏊 Schwimmbad
+            </div>
+            <div class="arrow turn" [class.done]="currentStep() > 2">↓</div>
+            <div class="empty"></div>
           </div>
         </div>
 
         <div class="instruction-card">
-          <button class="btn-listen" (click)="playInstruction()">
-            🔊 {{ currentInstruction().instruction }}
-          </button>
+          <div class="instruction-text">
+            <button class="btn-speak" (click)="playInstruction()">🔊</button>
+            <div class="text-content">
+              <p class="german">{{ currentInstruction().instruction }}</p>
+              <p class="bulgarian">{{ currentInstruction().bulgarian }}</p>
+            </div>
+          </div>
 
           <p class="prompt">Какво трябва да направиш?</p>
 
           <div class="options">
-            <button class="option-btn" [class.correct]="showResult() && currentInstruction().correct === 'straight'" [class.wrong]="showResult() && selectedAction() === 'straight' && currentInstruction().correct !== 'straight'" [disabled]="showResult()" (click)="selectAction('straight')">
-              ⬆️ Направо
+            <button
+              class="option-btn"
+              [class.correct]="showResult() && currentInstruction().correct === 'straight'"
+              [class.wrong]="showResult() && selectedAction() === 'straight' && currentInstruction().correct !== 'straight'"
+              [disabled]="showResult()"
+              (click)="selectAction('straight')"
+            >
+              <span class="icon">⬆️</span>
+              <span class="label">Направо<br><small>geradeaus</small></span>
             </button>
-            <button class="option-btn" [class.correct]="showResult() && currentInstruction().correct === 'left'" [class.wrong]="showResult() && selectedAction() === 'left' && currentInstruction().correct !== 'left'" [disabled]="showResult()" (click)="selectAction('left')">
-              ⬅️ Наляво
+            <button
+              class="option-btn"
+              [class.correct]="showResult() && currentInstruction().correct === 'left'"
+              [class.wrong]="showResult() && selectedAction() === 'left' && currentInstruction().correct !== 'left'"
+              [disabled]="showResult()"
+              (click)="selectAction('left')"
+            >
+              <span class="icon">⬅️</span>
+              <span class="label">Наляво<br><small>nach links</small></span>
             </button>
-            <button class="option-btn" [class.correct]="showResult() && currentInstruction().correct === 'right'" [class.wrong]="showResult() && selectedAction() === 'right' && currentInstruction().correct !== 'right'" [disabled]="showResult()" (click)="selectAction('right')">
-              ➡️ Надясно
+            <button
+              class="option-btn"
+              [class.correct]="showResult() && currentInstruction().correct === 'right'"
+              [class.wrong]="showResult() && selectedAction() === 'right' && currentInstruction().correct !== 'right'"
+              [disabled]="showResult()"
+              (click)="selectAction('right')"
+            >
+              <span class="icon">➡️</span>
+              <span class="label">Надясно<br><small>nach rechts</small></span>
             </button>
-            <button class="option-btn" [class.correct]="showResult() && currentInstruction().correct === 'cross'" [class.wrong]="showResult() && selectedAction() === 'cross' && currentInstruction().correct !== 'cross'" [disabled]="showResult()" (click)="selectAction('cross')">
-              🚶 Пресечи
-            </button>
-            <button class="option-btn arrive" [class.correct]="showResult() && currentInstruction().correct === 'arrive'" [class.wrong]="showResult() && selectedAction() === 'arrive' && currentInstruction().correct !== 'arrive'" [disabled]="showResult()" (click)="selectAction('arrive')">
-              🏥 Пристигнах!
+            <button
+              class="option-btn"
+              [class.correct]="showResult() && currentInstruction().correct === 'cross'"
+              [class.wrong]="showResult() && selectedAction() === 'cross' && currentInstruction().correct !== 'cross'"
+              [disabled]="showResult()"
+              (click)="selectAction('cross')"
+            >
+              <span class="icon">🚶</span>
+              <span class="label">Пресечи<br><small>überqueren</small></span>
             </button>
           </div>
+
+          <button
+            class="option-btn arrive-btn"
+            [class.correct]="showResult() && currentInstruction().correct === 'arrive'"
+            [class.wrong]="showResult() && selectedAction() === 'arrive' && currentInstruction().correct !== 'arrive'"
+            [disabled]="showResult()"
+            (click)="selectAction('arrive')"
+          >
+            <span class="icon">🏥</span>
+            <span class="label">Пристигнах! <small>Angekommen!</small></span>
+          </button>
 
           @if (showResult()) {
             <div class="feedback" [class.correct]="isCorrect()">
@@ -109,40 +178,80 @@ interface DirectionStep {
       }
     }
 
-    .map-container {
-      background: #E6FFFA;
+    .scenario {
+      background: #EBF4FF;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+
+      .scenario-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.9rem;
+        color: #2D3748;
+
+        .emoji { font-size: 1.5rem; }
+      }
+    }
+
+    .visual-map {
+      background: #F7FAFC;
       border-radius: 0.75rem;
       padding: 1rem;
       margin-bottom: 1rem;
     }
 
-    .map {
+    .map-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      justify-content: center;
       gap: 0.25rem;
+      margin-bottom: 0.5rem;
+
+      &:last-child { margin-bottom: 0; }
     }
 
-    .location {
+    .place {
       background: white;
-      padding: 0.375rem 0.5rem;
-      border-radius: 0.375rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
       font-size: 0.75rem;
       font-weight: 600;
       border: 2px solid #E2E8F0;
+      text-align: center;
+      min-width: 80px;
 
-      &.start { border-color: #4A90D9; }
-      &.end { border-color: #48BB78; }
-      &.visited { background: #C6F6D5; border-color: #48BB78; }
+      &.current {
+        border-color: #4A90D9;
+        background: #EBF4FF;
+        animation: pulse 1s infinite;
+      }
+
+      &.visited {
+        background: #C6F6D5;
+        border-color: #48BB78;
+      }
+
+      &.goal {
+        border-color: #F56565;
+        background: #FFF5F5;
+      }
     }
 
-    .path {
-      width: 20px;
-      height: 2px;
-      background: #E2E8F0;
+    .empty { min-width: 80px; }
 
-      &.active { background: #48BB78; }
+    .arrow {
+      font-size: 1.25rem;
+      color: #CBD5E0;
+
+      &.done { color: #48BB78; }
+      &.turn { transform: rotate(0deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74, 144, 217, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(74, 144, 217, 0); }
     }
 
     .instruction-card {
@@ -152,33 +261,53 @@ interface DirectionStep {
       box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
-    .btn-listen {
-      display: block;
-      width: 100%;
-      padding: 1rem;
-      background: #EBF4FF;
-      border: 2px solid #4A90D9;
-      border-radius: 0.5rem;
-      color: #2D3748;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
+    .instruction-text {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
       margin-bottom: 1rem;
+      padding: 1rem;
+      background: #FFFBEB;
+      border: 2px solid #F5A623;
+      border-radius: 0.5rem;
 
-      &:hover { background: #D4E5FA; }
+      .btn-speak {
+        padding: 0.5rem;
+        background: transparent;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .text-content {
+        .german {
+          font-size: 1rem;
+          font-weight: 600;
+          color: #2D3748;
+          margin: 0 0 0.25rem;
+        }
+
+        .bulgarian {
+          font-size: 0.875rem;
+          color: #718096;
+          margin: 0;
+        }
+      }
     }
 
     .prompt {
       text-align: center;
       color: #718096;
       margin-bottom: 0.75rem;
+      font-size: 0.9rem;
     }
 
     .options {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.5rem;
+      margin-bottom: 0.5rem;
     }
 
     .option-btn {
@@ -186,15 +315,32 @@ interface DirectionStep {
       background: #F7FAFC;
       border: 2px solid #E2E8F0;
       border-radius: 0.5rem;
-      font-size: 0.875rem;
       cursor: pointer;
       transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .icon { font-size: 1.5rem; }
+      .label {
+        font-size: 0.875rem;
+        text-align: left;
+        small { color: #718096; font-size: 0.75rem; }
+      }
 
       &:hover:not(:disabled) { border-color: #4A90D9; background: #EBF4FF; }
       &.correct { background: #C6F6D5; border-color: #48BB78; }
       &.wrong { background: #FED7D7; border-color: #F56565; }
       &:disabled { cursor: default; }
-      &.arrive { grid-column: 1 / -1; background: #FFFBEB; border-color: #F5A623; }
+    }
+
+    .arrive-btn {
+      width: 100%;
+      justify-content: center;
+      background: #FFFBEB;
+      border-color: #F5A623;
+
+      .label { text-align: center; }
     }
 
     .feedback {
@@ -222,7 +368,7 @@ interface DirectionStep {
   `]
 })
 export class DirectionNavComponent {
-  steps = DIRECTION_STEPS;
+  steps = STEPS_WITH_TRANSLATION;
 
   currentStep = signal(0);
   selectedAction = signal('');
@@ -257,6 +403,9 @@ export class DirectionNavComponent {
     this.selectedAction.set(action);
     this.showResult.set(true);
     this.gameService.answerQuestion(action === this.currentInstruction().correct);
+
+    // Speak the instruction after selecting
+    setTimeout(() => this.tts.speak(this.currentInstruction().instruction, 0.85), 300);
   }
 
   nextStep(): void {

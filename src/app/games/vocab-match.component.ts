@@ -1,5 +1,6 @@
 import { Component, signal, computed } from '@angular/core';
 import { GameService } from '../services/game.service';
+import { TtsService } from '../services/tts.service';
 import { VOCAB_MATCH_PAIRS } from '../data/games';
 
 interface MatchItem {
@@ -21,24 +22,27 @@ interface MatchItem {
       </div>
 
       @if (!gameOver()) {
-        <p class="instruction">Избери немска дума и нейния превод</p>
+        <p class="instruction">Избери немска дума и нейния превод. Кликни 🔊 за да чуеш думата.</p>
 
         <div class="match-container">
           <div class="column german">
+            <div class="column-header">Немски</div>
             @for (item of germanItems(); track item.id) {
               <button
-                class="match-btn"
+                class="match-btn german-btn"
                 [class.selected]="item.selected"
                 [class.matched]="item.matched"
                 [disabled]="item.matched"
                 (click)="selectItem(item)"
               >
-                {{ item.text }}
+                <span class="speak-icon" (click)="speakWord(item.text); $event.stopPropagation()">🔊</span>
+                <span class="word-text">{{ item.text }}</span>
               </button>
             }
           </div>
 
           <div class="column bulgarian">
+            <div class="column-header">Български</div>
             @for (item of bulgarianItems(); track item.id) {
               <button
                 class="match-btn"
@@ -54,7 +58,7 @@ interface MatchItem {
         </div>
 
         <div class="progress">
-          {{ matchedCount() }} / {{ totalPairs }} matched
+          {{ matchedCount() }} / {{ totalPairs }} съвпадения
         </div>
       } @else {
         <div class="result">
@@ -87,6 +91,7 @@ interface MatchItem {
       h2 {
         margin: 0;
         color: #2D3748;
+        font-size: 1.25rem;
       }
 
       .score {
@@ -95,13 +100,15 @@ interface MatchItem {
         padding: 0.5rem 1rem;
         border-radius: 1rem;
         font-weight: 600;
+        font-size: 0.875rem;
       }
     }
 
     .instruction {
       text-align: center;
       color: #718096;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.875rem;
     }
 
     .match-container {
@@ -116,12 +123,22 @@ interface MatchItem {
       gap: 0.5rem;
     }
 
+    .column-header {
+      text-align: center;
+      font-weight: 600;
+      color: #4A5568;
+      font-size: 0.875rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #E2E8F0;
+    }
+
     .match-btn {
-      padding: 0.875rem 1rem;
+      flex: 1;
+      padding: 0.75rem 0.5rem;
       background: white;
       border: 2px solid #E2E8F0;
       border-radius: 0.5rem;
-      font-size: 0.875rem;
+      font-size: 0.8rem;
       cursor: pointer;
       transition: all 0.2s;
       text-align: center;
@@ -146,8 +163,27 @@ interface MatchItem {
       }
     }
 
-    .german .match-btn {
+    .german-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: left;
       font-weight: 600;
+
+      .speak-icon {
+        font-size: 1rem;
+        padding: 0.25rem;
+        border-radius: 0.25rem;
+        transition: background 0.2s;
+
+        &:hover {
+          background: rgba(74, 144, 217, 0.2);
+        }
+      }
+
+      .word-text {
+        flex: 1;
+      }
     }
 
     .progress {
@@ -211,7 +247,10 @@ export class VocabMatchComponent {
     this.items().filter(i => i.matched && i.type === 'german').length
   );
 
-  constructor(public gameService: GameService) {
+  constructor(
+    public gameService: GameService,
+    private tts: TtsService
+  ) {
     this.initGame();
   }
 
@@ -241,8 +280,17 @@ export class VocabMatchComponent {
     ]);
   }
 
+  speakWord(text: string): void {
+    this.tts.speak(text);
+  }
+
   selectItem(item: MatchItem): void {
     if (item.matched) return;
+
+    // Speak German word when selected
+    if (item.type === 'german') {
+      this.tts.speak(item.text);
+    }
 
     const selected = this.selectedItem();
 
@@ -264,6 +312,10 @@ export class VocabMatchComponent {
       this.updateItem(item.id, item.type, { matched: true, selected: false });
       this.gameService.answerQuestion(true);
       this.selectedItem.set(null);
+
+      // Speak the matched German word
+      const germanText = selected.type === 'german' ? selected.text : item.text;
+      setTimeout(() => this.tts.speak(germanText), 300);
 
       if (this.matchedCount() === this.totalPairs) {
         this.endGame();

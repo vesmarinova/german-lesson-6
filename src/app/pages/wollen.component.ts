@@ -1,6 +1,7 @@
 import { Component, output } from '@angular/core';
 import { DialogPanelComponent } from '../components/dialog-panel.component';
 import { GrammarBoxComponent } from '../components/grammar-box.component';
+import { CopyButtonComponent } from '../components/copy-button.component';
 import { WOLLEN_DIALOG } from '../data/dialogs';
 import { WOLLEN_CONJUGATION } from '../data/vocabulary';
 import { TtsService } from '../services/tts.service';
@@ -8,7 +9,7 @@ import { TtsService } from '../services/tts.service';
 @Component({
   selector: 'app-wollen',
   standalone: true,
-  imports: [DialogPanelComponent, GrammarBoxComponent],
+  imports: [DialogPanelComponent, GrammarBoxComponent, CopyButtonComponent],
   template: `
     <div class="page">
       <h2>Das Verb "wollen"</h2>
@@ -34,6 +35,9 @@ import { TtsService } from '../services/tts.service';
             }
           </tbody>
         </table>
+        <div class="table-controls">
+          <app-copy-button [text]="conjugationText" />
+        </div>
       </div>
 
       <app-grammar-box title="Модален глагол!">
@@ -140,6 +144,12 @@ import { TtsService } from '../services/tts.service';
         color: #718096;
         font-size: 0.875rem;
       }
+
+      .table-controls {
+        margin-top: 1rem;
+        display: flex;
+        justify-content: center;
+      }
     }
 
     .examples {
@@ -207,6 +217,10 @@ export class WollenComponent {
 
   conjugation = WOLLEN_CONJUGATION;
   dialogLines = WOLLEN_DIALOG;
+
+  get conjugationText(): string {
+    return this.conjugation.map(r => `${r.pronoun} ${r.form}`).join('\n');
+  }
 
   constructor(private tts: TtsService) {}
 

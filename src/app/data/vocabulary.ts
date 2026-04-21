@@ -84,12 +84,12 @@ export const ILLNESSES: IllnessVocab[] = [
 
 // Directions
 export const DIRECTIONS: DirectionVocab[] = [
-  { id: 'geradeaus', german: 'Geh geradeaus!', bulgarian: 'Върви направо!', icon: 'arrow_upward' },
-  { id: 'links', german: 'Geh nach links!', bulgarian: 'Върви наляво!', icon: 'arrow_back' },
-  { id: 'rechts', german: 'Geh nach rechts!', bulgarian: 'Върви надясно!', icon: 'arrow_forward' },
-  { id: 'strasse', german: 'Überquere die Straße!', bulgarian: 'Пресечи улицата!', icon: 'directions_walk' },
-  { id: 'ampel', german: 'An der Ampel', bulgarian: 'На светофара', icon: 'traffic' },
-  { id: 'gegenueber', german: 'Gegenüber dem...', bulgarian: 'Срещу...', icon: 'compare_arrows' },
+  { id: 'geradeaus', german: 'Geh geradeaus!', bulgarian: 'Върви направо!', icon: '⬆️' },
+  { id: 'links', german: 'Geh nach links!', bulgarian: 'Върви наляво!', icon: '⬅️' },
+  { id: 'rechts', german: 'Geh nach rechts!', bulgarian: 'Върви надясно!', icon: '➡️' },
+  { id: 'strasse', german: 'Überquere die Straße!', bulgarian: 'Пресечи улицата!', icon: '🚶' },
+  { id: 'ampel', german: 'An der Ampel', bulgarian: 'На светофара', icon: '🚦' },
+  { id: 'gegenueber', german: 'Gegenüber dem...', bulgarian: 'Срещу...', icon: '↔️' },
 ];
 
 // Places for directions

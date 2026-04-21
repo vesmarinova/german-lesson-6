@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { NavComponent, NavItem } from './components/nav.component';
 import { IntroComponent } from './pages/intro.component';
 import { OrteComponent } from './pages/orte.component';
@@ -13,6 +13,7 @@ import { BodyQuizComponent } from './games/body-quiz.component';
 import { WollenFillComponent } from './games/wollen-fill.component';
 import { ListenChallengeComponent } from './games/listen-challenge.component';
 import { DirectionNavComponent } from './games/direction-nav.component';
+import { TtsService } from './services/tts.service';
 
 type Section = 'intro' | 'orte' | 'koerper' | 'dialog' | 'lied' | 'wollen' | 'weg' | 'spiele';
 type Game = 'vocab' | 'body' | 'wollen-game' | 'listen' | 'directions' | null;
@@ -65,7 +66,7 @@ type Game = 'vocab' | 'body' | 'wollen-game' | 'listen' | 'directions' | null;
         } @else {
           @switch (currentSection()) {
             @case ('intro') {
-              <app-intro (start)="navigateTo('orte')" />
+              <app-intro (start)="navigateTo('orte')" (goTo)="navigateTo($event)" />
             }
             @case ('orte') {
               <app-orte (next)="navigateTo('koerper')" />
@@ -159,6 +160,8 @@ type Game = 'vocab' | 'body' | 'wollen-game' | 'listen' | 'directions' | null;
   `]
 })
 export class App {
+  private tts = inject(TtsService);
+
   currentSection = signal<Section>('intro');
   currentGame = signal<Game>(null);
 
@@ -174,12 +177,14 @@ export class App {
   ];
 
   navigateTo(section: string): void {
+    this.tts.stop(); // Stop any playing audio when navigating
     this.currentSection.set(section as Section);
     this.currentGame.set(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   openGame(gameId: string): void {
+    this.tts.stop(); // Stop any playing audio
     const gameMap: Record<string, Game> = {
       'vocab': 'vocab',
       'body': 'body',
@@ -192,6 +197,7 @@ export class App {
   }
 
   closeGame(): void {
+    this.tts.stop(); // Stop any playing audio
     this.currentGame.set(null);
   }
 }

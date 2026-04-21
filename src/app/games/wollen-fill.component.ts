@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { GameService } from '../services/game.service';
+import { TtsService } from '../services/tts.service';
 import { WOLLEN_FILL_QUESTIONS } from '../data/games';
 import { GameQuestion } from '../data/vocabulary';
 
@@ -20,7 +21,10 @@ import { GameQuestion } from '../data/vocabulary';
         <div class="question-card">
           <p class="instruction">Попълни правилната форма на "wollen":</p>
 
-          <p class="sentence">{{ currentQuestion().question }}</p>
+          <div class="sentence-row">
+            <p class="sentence">{{ currentQuestion().question }}</p>
+            <button class="btn-speak-small" (click)="speakSentence()">🔊</button>
+          </div>
 
           <div class="options">
             @for (option of currentQuestion().options; track $index) {
@@ -29,7 +33,7 @@ import { GameQuestion } from '../data/vocabulary';
                 [class.correct]="showResult() && $index === currentQuestion().correctIndex"
                 [class.wrong]="showResult() && selectedIndex() === $index && $index !== currentQuestion().correctIndex"
                 [disabled]="showResult()"
-                (click)="selectAnswer($index)"
+                (click)="selectAnswer($index, option)"
               >
                 {{ option }}
               </button>
@@ -54,12 +58,12 @@ import { GameQuestion } from '../data/vocabulary';
         <div class="hint-box">
           <h4>Помни:</h4>
           <table>
-            <tr><td>ich</td><td>will</td></tr>
-            <tr><td>du</td><td>willst</td></tr>
-            <tr><td>er/sie/es</td><td>will</td></tr>
-            <tr><td>wir</td><td>wollen</td></tr>
-            <tr><td>ihr</td><td>wollt</td></tr>
-            <tr><td>sie/Sie</td><td>wollen</td></tr>
+            @for (row of hintRows; track row.pronoun) {
+              <tr (click)="speakConjugation(row.pronoun, row.form)">
+                <td>{{ row.pronoun }}</td>
+                <td>{{ row.form }}</td>
+              </tr>
+            }
           </table>
         </div>
       } @else {
@@ -118,6 +122,14 @@ import { GameQuestion } from '../data/vocabulary';
         margin-bottom: 0.5rem;
       }
 
+      .sentence-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
       .sentence {
         font-size: 1.25rem;
         font-weight: 600;
@@ -125,7 +137,21 @@ import { GameQuestion } from '../data/vocabulary';
         padding: 1rem;
         background: #F7FAFC;
         border-radius: 0.5rem;
-        margin-bottom: 1rem;
+        margin: 0;
+        flex: 1;
+      }
+
+      .btn-speak-small {
+        padding: 0.75rem;
+        background: #EBF4FF;
+        border: none;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        font-size: 1.25rem;
+
+        &:hover {
+          background: #D4E5FA;
+        }
       }
     }
 
@@ -190,6 +216,11 @@ import { GameQuestion } from '../data/vocabulary';
         width: 100%;
         font-size: 0.875rem;
 
+        tr {
+          cursor: pointer;
+          &:hover { background: rgba(245, 166, 35, 0.2); }
+        }
+
         td {
           padding: 0.25rem 0.5rem;
           &:first-child { color: #718096; }
@@ -214,13 +245,25 @@ import { GameQuestion } from '../data/vocabulary';
 export class WollenFillComponent {
   questions = WOLLEN_FILL_QUESTIONS;
 
+  hintRows = [
+    { pronoun: 'ich', form: 'will' },
+    { pronoun: 'du', form: 'willst' },
+    { pronoun: 'er/sie/es', form: 'will' },
+    { pronoun: 'wir', form: 'wollen' },
+    { pronoun: 'ihr', form: 'wollt' },
+    { pronoun: 'sie/Sie', form: 'wollen' },
+  ];
+
   currentIndex = signal(0);
   selectedIndex = signal(-1);
   showResult = signal(false);
   gameOver = signal(false);
   finalStars = signal(0);
 
-  constructor(public gameService: GameService) {
+  constructor(
+    public gameService: GameService,
+    private tts: TtsService
+  ) {
     this.gameService.startGame();
   }
 
@@ -236,10 +279,23 @@ export class WollenFillComponent {
     return this.currentIndex() === this.questions.length - 1;
   }
 
-  selectAnswer(index: number): void {
+  speakSentence(): void {
+    const sentence = this.currentQuestion().question.replace('___', this.currentQuestion().options[this.currentQuestion().correctIndex]);
+    this.tts.speak(sentence);
+  }
+
+  speakConjugation(pronoun: string, form: string): void {
+    this.tts.speak(`${pronoun} ${form}`);
+  }
+
+  selectAnswer(index: number, option: string): void {
     this.selectedIndex.set(index);
     this.showResult.set(true);
     this.gameService.answerQuestion(index === this.currentQuestion().correctIndex);
+
+    // Speak the complete sentence with correct answer
+    const sentence = this.currentQuestion().question.replace('___', this.currentQuestion().options[this.currentQuestion().correctIndex]);
+    setTimeout(() => this.tts.speak(sentence), 500);
   }
 
   nextQuestion(): void {

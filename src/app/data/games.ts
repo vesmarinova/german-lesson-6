@@ -148,75 +148,138 @@ export const WOLLEN_FILL_QUESTIONS: GameQuestion[] = [
   },
 ];
 
-// Listening Challenge Questions
-export const LISTEN_QUESTIONS: GameQuestion[] = [
+// Listening Challenge Questions - with German options for display
+export interface ListenOption {
+  german: string;
+  bulgarian: string;
+}
+
+export interface ListenQuestion {
+  id: number;
+  question: string;
+  options: ListenOption[];
+  correctIndex: number;
+  audioText: string;
+}
+
+export const LISTEN_QUESTIONS: ListenQuestion[] = [
   {
     id: 1,
     question: 'Какво чу?',
-    options: ['при лекаря', 'при зъболекаря', 'в болницата', 'при ветеринаря'],
+    options: [
+      { german: 'beim Arzt', bulgarian: 'при лекаря' },
+      { german: 'beim Zahnarzt', bulgarian: 'при зъболекаря' },
+      { german: 'im Krankenhaus', bulgarian: 'в болницата' },
+      { german: 'beim Tierarzt', bulgarian: 'при ветеринаря' },
+    ],
     correctIndex: 0,
     audioText: 'beim Arzt',
   },
   {
     id: 2,
     question: 'Какво чу?',
-    options: ['Имам главоболие', 'Имам зъбобол', 'Имам температура', 'Настинал съм'],
+    options: [
+      { german: 'Ich habe Kopfschmerzen', bulgarian: 'Имам главоболие' },
+      { german: 'Ich habe Zahnschmerzen', bulgarian: 'Имам зъбобол' },
+      { german: 'Ich habe Fieber', bulgarian: 'Имам температура' },
+      { german: 'Ich bin erkältet', bulgarian: 'Настинал съм' },
+    ],
     correctIndex: 1,
     audioText: 'Ich habe Zahnschmerzen',
   },
   {
     id: 3,
     question: 'Какво чу?',
-    options: ['Върви наляво', 'Върви направо', 'Върви надясно', 'Пресечи улицата'],
+    options: [
+      { german: 'Geh nach links', bulgarian: 'Върви наляво' },
+      { german: 'Geh geradeaus', bulgarian: 'Върви направо' },
+      { german: 'Geh nach rechts', bulgarian: 'Върви надясно' },
+      { german: 'Überquere die Straße', bulgarian: 'Пресечи улицата' },
+    ],
     correctIndex: 1,
     audioText: 'Geh geradeaus',
   },
   {
     id: 4,
     question: 'Какво чу?',
-    options: ['Как си?', 'Какво става?', 'Къде отиваш?', 'Кой си ти?'],
+    options: [
+      { german: 'Wie geht\'s dir?', bulgarian: 'Как си?' },
+      { german: 'Was ist los?', bulgarian: 'Какво става?' },
+      { german: 'Wohin gehst du?', bulgarian: 'Къде отиваш?' },
+      { german: 'Wer bist du?', bulgarian: 'Кой си ти?' },
+    ],
     correctIndex: 0,
     audioText: 'Wie geht\'s dir?',
   },
   {
     id: 5,
     question: 'Какво чу?',
-    options: ['Страх ме е', 'Не се страхувай', 'Боли ме', 'Добре съм'],
+    options: [
+      { german: 'Ich habe Angst', bulgarian: 'Страх ме е' },
+      { german: 'Keine Angst!', bulgarian: 'Не се страхувай!' },
+      { german: 'Es tut weh', bulgarian: 'Боли ме' },
+      { german: 'Mir geht\'s gut', bulgarian: 'Добре съм' },
+    ],
     correctIndex: 1,
     audioText: 'Keine Angst!',
   },
   {
     id: 6,
     question: 'Какво чу?',
-    options: ['ръка', 'крак', 'глава', 'ухо'],
+    options: [
+      { german: 'die Hand', bulgarian: 'ръка' },
+      { german: 'das Bein', bulgarian: 'крак' },
+      { german: 'der Kopf', bulgarian: 'глава' },
+      { german: 'das Ohr', bulgarian: 'ухо' },
+    ],
     correctIndex: 2,
     audioText: 'der Kopf',
   },
   {
     id: 7,
     question: 'Какво чу?',
-    options: ['Искам да отида', 'Трябва да отида', 'Мога да отида', 'Отивам'],
+    options: [
+      { german: 'Ich will gehen', bulgarian: 'Искам да отида' },
+      { german: 'Ich muss gehen', bulgarian: 'Трябва да отида' },
+      { german: 'Ich kann gehen', bulgarian: 'Мога да отида' },
+      { german: 'Ich gehe', bulgarian: 'Отивам' },
+    ],
     correctIndex: 0,
     audioText: 'Ich will gehen',
   },
   {
     id: 8,
     question: 'Какво чу?',
-    options: ['църквата', 'болницата', 'гарата', 'басейнът'],
+    options: [
+      { german: 'die Kirche', bulgarian: 'църквата' },
+      { german: 'das Krankenhaus', bulgarian: 'болницата' },
+      { german: 'der Bahnhof', bulgarian: 'гарата' },
+      { german: 'das Schwimmbad', bulgarian: 'басейнът' },
+    ],
     correctIndex: 3,
     audioText: 'das Schwimmbad',
   },
   {
     id: 9,
     question: 'Какво чу?',
-    options: ['Зъбът ми боли', 'Главата ми боли', 'Коремът ми боли', 'Гърлото ми боли'],
+    options: [
+      { german: 'Mein Zahn tut weh', bulgarian: 'Зъбът ми боли' },
+      { german: 'Mein Kopf tut weh', bulgarian: 'Главата ми боли' },
+      { german: 'Mein Bauch tut weh', bulgarian: 'Коремът ми боли' },
+      { german: 'Mein Hals tut weh', bulgarian: 'Гърлото ми боли' },
+    ],
     correctIndex: 0,
     audioText: 'Mein Zahn tut weh',
   },
   {
     id: 10,
     question: 'Какво чу?',
-    options: ['На светофара', 'На ъгъла', 'На площада', 'На моста'],
+    options: [
+      { german: 'An der Ampel', bulgarian: 'На светофара' },
+      { german: 'An der Ecke', bulgarian: 'На ъгъла' },
+      { german: 'Auf dem Platz', bulgarian: 'На площада' },
+      { german: 'Auf der Brücke', bulgarian: 'На моста' },
+    ],
     correctIndex: 0,
     audioText: 'An der Ampel',
   },

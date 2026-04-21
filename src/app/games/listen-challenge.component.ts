@@ -1,8 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { GameService } from '../services/game.service';
 import { TtsService } from '../services/tts.service';
-import { LISTEN_QUESTIONS } from '../data/games';
-import { GameQuestion } from '../data/vocabulary';
+import { LISTEN_QUESTIONS, ListenQuestion, ListenOption } from '../data/games';
 
 @Component({
   selector: 'app-listen-challenge',
@@ -34,9 +33,10 @@ import { GameQuestion } from '../data/vocabulary';
                 [class.correct]="showResult() && $index === currentQuestion().correctIndex"
                 [class.wrong]="showResult() && selectedIndex() === $index && $index !== currentQuestion().correctIndex"
                 [disabled]="showResult()"
-                (click)="selectAnswer($index)"
+                (click)="selectAnswer($index, option)"
               >
-                {{ option }}
+                <span class="german-text">{{ option.german }}</span>
+                <span class="bulgarian-text">{{ option.bulgarian }}</span>
               </button>
             }
           </div>
@@ -44,7 +44,7 @@ import { GameQuestion } from '../data/vocabulary';
           @if (showResult()) {
             <div class="feedback" [class.correct]="isCorrect()">
               {{ isCorrect() ? 'Правилно! ✓' : 'Грешка! ✗' }}
-              <span class="audio-text">{{ currentQuestion().audioText }}</span>
+              <span class="audio-text">🔊 {{ currentQuestion().audioText }}</span>
             </div>
             <button class="btn-primary" (click)="nextQuestion()">
               {{ isLastQuestion() ? 'Виж резултата' : 'Следващ →' }}
@@ -151,10 +151,23 @@ import { GameQuestion } from '../data/vocabulary';
       background: #F7FAFC;
       border: 2px solid #E2E8F0;
       border-radius: 0.5rem;
-      font-size: 1rem;
       cursor: pointer;
       transition: all 0.2s;
       text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .german-text {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #2D3748;
+      }
+
+      .bulgarian-text {
+        font-size: 0.875rem;
+        color: #718096;
+      }
 
       &:hover:not(:disabled) {
         border-color: #4A90D9;
@@ -180,7 +193,7 @@ import { GameQuestion } from '../data/vocabulary';
         display: block;
         margin-top: 0.5rem;
         font-style: italic;
-        font-weight: 400;
+        font-weight: 500;
       }
     }
 
@@ -213,7 +226,7 @@ export class ListenChallengeComponent {
     this.gameService.startGame();
   }
 
-  currentQuestion(): GameQuestion {
+  currentQuestion(): ListenQuestion {
     return this.questions[this.currentIndex()];
   }
 
@@ -232,10 +245,15 @@ export class ListenChallengeComponent {
     }
   }
 
-  selectAnswer(index: number): void {
+  selectAnswer(index: number, option: ListenOption): void {
     this.selectedIndex.set(index);
     this.showResult.set(true);
     this.gameService.answerQuestion(index === this.currentQuestion().correctIndex);
+
+    // Speak the correct answer after a short delay
+    setTimeout(() => {
+      this.tts.speak(this.currentQuestion().audioText);
+    }, 500);
   }
 
   nextQuestion(): void {

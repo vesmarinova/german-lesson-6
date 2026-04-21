@@ -2,13 +2,14 @@ import { Component, output } from '@angular/core';
 import { VocabCardComponent } from '../components/vocab-card.component';
 import { GrammarBoxComponent } from '../components/grammar-box.component';
 import { SpeakButtonComponent } from '../components/speak-button.component';
+import { CopyButtonComponent } from '../components/copy-button.component';
 import { MEDICAL_PLACES } from '../data/vocabulary';
 import { TtsService } from '../services/tts.service';
 
 @Component({
   selector: 'app-orte',
   standalone: true,
-  imports: [VocabCardComponent, GrammarBoxComponent, SpeakButtonComponent],
+  imports: [VocabCardComponent, GrammarBoxComponent, SpeakButtonComponent, CopyButtonComponent],
   template: `
     <div class="page">
       <h2>Medizinische Orte</h2>
@@ -41,7 +42,10 @@ import { TtsService } from '../services/tts.service';
           <p>Der Hund ist beim Tierarzt. Der Tierarzt hilft dem Hund.</p>
           <p>Das Baby ist bei einer Krankenschwester. Die Krankenschwester gibt eine Spritze.</p>
         </div>
-        <app-speak-button [text]="listeningText" [showLabel]="true" />
+        <div class="text-controls">
+          <app-speak-button [text]="listeningText" [showLabel]="true" />
+          <app-copy-button [text]="listeningText" />
+        </div>
       </div>
 
       <button class="btn-primary btn-next" (click)="next.emit()">
@@ -105,6 +109,13 @@ import { TtsService } from '../services/tts.service';
           }
         }
       }
+
+      .text-controls {
+        display: flex;
+        justify-content: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
     }
 
     .btn-next {
@@ -121,10 +132,10 @@ export class OrteComponent {
   places = MEDICAL_PLACES;
 
   listeningText = `Wo sind die Kinder? Was macht man dort?
-    Das Kind ist beim Arzt. Der Arzt untersucht das Kind.
-    Das Kind ist beim Zahnarzt. Der Zahnarzt kontrolliert die Zähne.
-    Der Hund ist beim Tierarzt. Der Tierarzt hilft dem Hund.
-    Das Baby ist bei einer Krankenschwester. Die Krankenschwester gibt eine Spritze.`;
+Das Kind ist beim Arzt. Der Arzt untersucht das Kind.
+Das Kind ist beim Zahnarzt. Der Zahnarzt kontrolliert die Zähne.
+Der Hund ist beim Tierarzt. Der Tierarzt hilft dem Hund.
+Das Baby ist bei einer Krankenschwester. Die Krankenschwester gibt eine Spritze.`;
 
   constructor(private tts: TtsService) {}
 
