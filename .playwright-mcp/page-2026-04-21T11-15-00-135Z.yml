@@ -1,0 +1,99 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - 'heading "Lesson 6: How are you?" [level=1] [ref=e40]':
+      - generic [ref=e41]: "Lesson 6: How are you?"
+  - navigation [ref=e69]:
+    - generic [ref=e70]:
+      - button "start" [ref=e71] [cursor=pointer]:
+        - generic [ref=e73]: start
+      - button "places" [ref=e74] [cursor=pointer]:
+        - generic [ref=e76]: places
+      - button "Body" [ref=e77] [cursor=pointer]:
+        - generic [ref=e79]: Body
+      - button "dialog" [ref=e80] [cursor=pointer]:
+        - generic [ref=e82]: dialog
+      - button "song" [ref=e83] [cursor=pointer]:
+        - generic [ref=e85]: song
+      - button "Want" [ref=e86] [cursor=pointer]:
+        - generic [ref=e88]: Want
+      - button "Away" [ref=e89] [cursor=pointer]:
+        - generic [ref=e91]: Away
+      - button "Games" [ref=e92] [cursor=pointer]:
+        - generic [ref=e94]: Games
+  - main [ref=e6]:
+    - generic [ref=e96]:
+      - heading "Medical sites" [level=2] [ref=e97]:
+        - generic [ref=e98]: Medical sites
+      - paragraph [ref=e99]:
+        - generic [ref=e100]: Медицински места
+      - generic [ref=e101]:
+        - button "at the doctor при лекаря" [ref=e103] [cursor=pointer]:
+          - generic [ref=e105]: at the doctor
+          - generic [ref=e107]: при лекаря
+        - button "at the dentist при зъболекаря" [ref=e109] [cursor=pointer]:
+          - generic [ref=e111]: at the dentist
+          - generic [ref=e113]: при зъболекаря
+        - button "at the vet при ветеринаря" [ref=e115] [cursor=pointer]:
+          - generic [ref=e117]: at the vet
+          - generic [ref=e119]: при ветеринаря
+        - button "with a nurse при медицинска сестра" [ref=e121] [cursor=pointer]:
+          - generic [ref=e123]: with a nurse
+          - generic [ref=e125]: при медицинска сестра
+        - button "in the hospital в болницата" [ref=e127] [cursor=pointer]:
+          - generic [ref=e129]: in the hospital
+          - generic [ref=e131]: в болницата
+      - 'generic "Граматика: at = at which" [ref=e132]':
+        - generic [ref=e133]:
+          - 'heading "Граматика: at = at which" [level=3] [ref=e134]':
+            - generic [ref=e135]: "Граматика: at = at which"
+          - paragraph [ref=e136]:
+            - strong [ref=e137]:
+              - generic [ref=e138]: at
+            - generic [ref=e139]: +
+            - strong [ref=e140]:
+              - generic [ref=e141]: the
+            - generic [ref=e142]: =
+            - strong [ref=e143]:
+              - generic [ref=e144]: at
+            - generic [ref=e145]: (при)
+          - paragraph [ref=e146]:
+            - strong [ref=e147]:
+              - generic [ref=e148]: in
+            - generic [ref=e149]: +
+            - strong [ref=e150]:
+              - generic [ref=e151]: dem
+            - generic [ref=e152]: =
+            - strong [ref=e153]:
+              - generic [ref=e154]: im
+            - generic [ref=e155]: (в)
+          - generic [ref=e156]:
+            - generic [ref=e157]: I'm
+            - strong [ref=e158]:
+              - generic [ref=e159]: at the
+            - generic [ref=e160]: doctor. = Аз съм при лекаря.
+            - generic [ref=e161]: He's
+            - strong [ref=e162]:
+              - generic [ref=e163]: in the
+            - generic [ref=e164]: hospital. = Той е в болницата.
+      - generic [ref=e165]:
+        - heading "Text to the language" [level=3] [ref=e166]:
+          - generic [ref=e167]: Text to the language
+        - generic [ref=e168] [cursor=pointer]:
+          - paragraph [ref=e169]:
+            - generic [ref=e170]: Where are the children? What are they doing there?
+          - paragraph [ref=e171]:
+            - generic [ref=e172]: The child is at the doctor's. The doctor is examining the child.
+          - paragraph [ref=e173]:
+            - generic [ref=e174]: The child is at the dentist. The dentist is checking the teeth.
+          - paragraph [ref=e175]:
+            - generic [ref=e176]: The dog is at the vet. The vet is helping the dog.
+          - paragraph [ref=e177]:
+            - generic [ref=e178]: The baby is with a nurse. The nurse is giving an injection.
+        - 'button "Slushai: Where are the children? What are they doing there? The child is at the doctor''s. The doctor examines the child. The child is at the dentist. The dentist checks the teeth. The dog is at the vet. The vet helps the dog. The baby is with a nurse. The nurse gives an injection." [ref=e180] [cursor=pointer]':
+          - generic [ref=e182]: 🔊
+          - generic [ref=e184]: Слушай
+      - 'button "Напред: Casti на тялото →" [ref=e185] [cursor=pointer]':
+        - generic [ref=e186]: "Напред: Casti на тялото →"
+  - contentinfo [ref=e38]:
+    - paragraph [ref=e39]:
+      - generic [ref=e67]: "Lesson 6: How are you? | Made for German learners"

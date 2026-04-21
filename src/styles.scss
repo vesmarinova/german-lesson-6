@@ -1,0 +1,185 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family;
+  background: $bg-light;
+  color: $text-dark;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: $space-md;
+}
+
+h1 { font-size: $font-size-3xl; }
+h2 { font-size: $font-size-2xl; }
+h3 { font-size: $font-size-xl; }
+
+p {
+  margin-bottom: $space-md;
+}
+
+a {
+  color: $primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.btn-primary {
+  @include button-primary;
+}
+
+.btn-secondary {
+  @include button-secondary;
+}
+
+.btn-speak {
+  @include button-speak;
+}
+
+.card {
+  @include card;
+}
+
+.article {
+  display: inline-block;
+  padding: $space-xs $space-sm;
+  border-radius: $radius-sm;
+  font-weight: 700;
+  font-size: $font-size-sm;
+  margin-right: $space-xs;
+
+  &.masculine {
+    @include article-color('masculine');
+  }
+
+  &.feminine {
+    @include article-color('feminine');
+  }
+
+  &.neuter {
+    @include article-color('neuter');
+  }
+
+  &.plural {
+    @include article-color('plural');
+  }
+}
+
+.translation {
+  color: $text-muted;
+  font-size: $font-size-sm;
+  font-style: italic;
+}
+
+.speakable {
+  @include clickable-text;
+}
+
+.text-center { text-align: center; }
+.text-muted { color: $text-muted; }
+.mt-1 { margin-top: $space-md; }
+.mt-2 { margin-top: $space-lg; }
+.mb-1 { margin-bottom: $space-md; }
+.mb-2 { margin-bottom: $space-lg; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $space-md;
+
+  @include desktop {
+    padding: 0 $space-xl;
+  }
+}
+
+.section {
+  padding: $space-xl 0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-lg;
+
+  @include tablet-up {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.grid-auto {
+  @include grid-auto-fit(280px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 0.5s ease-in-out;
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+.success {
+  color: $success;
+}
+
+.error {
+  color: $error;
+}
+
+:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

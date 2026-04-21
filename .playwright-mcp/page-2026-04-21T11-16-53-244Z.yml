@@ -1,0 +1,51 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - 'heading "Lesson 6: How are you?" [level=1] [ref=e40]':
+      - generic [ref=e41]: "Lesson 6: How are you?"
+  - navigation [ref=e69]:
+    - generic [ref=e70]:
+      - button "start" [ref=e71] [cursor=pointer]:
+        - generic [ref=e73]: start
+      - button "places" [ref=e74] [cursor=pointer]:
+        - generic [ref=e76]: places
+      - button "Body" [ref=e77] [cursor=pointer]:
+        - generic [ref=e79]: Body
+      - button "dialog" [ref=e80] [cursor=pointer]:
+        - generic [ref=e82]: dialog
+      - button "song" [ref=e83] [cursor=pointer]:
+        - generic [ref=e85]: song
+      - button "Want" [ref=e86] [cursor=pointer]:
+        - generic [ref=e88]: Want
+      - button "Away" [ref=e89] [cursor=pointer]:
+        - generic [ref=e91]: Away
+      - button "Games" [ref=e92] [cursor=pointer]:
+        - generic [ref=e94]: Games
+  - main [ref=e6]:
+    - generic [ref=e247]:
+      - button "← Назад към игрите" [ref=e248] [cursor=pointer]:
+        - generic [ref=e249]: ← Назад към игрите
+      - generic [ref=e251]:
+        - generic [ref=e252]:
+          - heading "Body Parts Quiz" [level=2] [ref=e253]:
+            - generic [ref=e254]: Body Parts Quiz
+          - generic [ref=e255]:
+            - generic [ref=e257]: 0 pts
+            - generic [ref=e259]: 1/10
+        - generic [ref=e260]:
+          - paragraph [ref=e261]:
+            - generic [ref=e262]: Как ссе казва "нос" на немски?
+          - button "🔊 Слушай" [ref=e263] [cursor=pointer]:
+            - generic [ref=e264]: 🔊 Слушай
+          - generic [ref=e265]:
+            - button "the mouth" [ref=e266] [cursor=pointer]:
+              - generic [ref=e267]: the mouth
+            - button "the nose" [ref=e268] [cursor=pointer]:
+              - generic [ref=e269]: the nose
+            - button "the ear" [ref=e270] [cursor=pointer]:
+              - generic [ref=e271]: the ear
+            - button "the foot" [ref=e272] [cursor=pointer]:
+              - generic [ref=e273]: the foot
+        - generic [ref=e275]: "🔥 Streak: 0"
+  - contentinfo [ref=e38]:
+    - paragraph [ref=e39]:
+      - generic [ref=e67]: "Lesson 6: How are you? | Made for German learners"

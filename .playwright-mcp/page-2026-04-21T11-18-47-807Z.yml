@@ -1,0 +1,42 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - 'heading "Lektion 6: Wie geht''s dir?" [level=1] [ref=e5]'
+  - main [ref=e6]:
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - heading "Lektion 6" [level=1] [ref=e10]
+        - heading "Wie geht's dir?" [level=2] [ref=e11]
+        - paragraph [ref=e12]: Как си? / How are you?
+      - generic [ref=e13]:
+        - heading "В този урок ще научим:" [level=3] [ref=e14]
+        - list [ref=e15]:
+          - listitem [ref=e16]:
+            - generic [ref=e17]: 🏥
+            - generic [ref=e18]:
+              - text: Места за здраве
+              - emphasis [ref=e19]: (Arzt, Zahnarzt, Krankenhaus)
+          - listitem [ref=e20]:
+            - generic [ref=e21]: 🦵
+            - generic [ref=e22]:
+              - text: Части на тялото
+              - emphasis [ref=e23]: (Körperteile)
+          - listitem [ref=e24]:
+            - generic [ref=e25]: 🤒
+            - generic [ref=e26]: Как да кажем какво ни боли
+          - listitem [ref=e27]:
+            - generic [ref=e28]: 🗣️
+            - generic [ref=e29]:
+              - text: Глагола
+              - strong [ref=e30]: wollen
+              - text: (искам)
+          - listitem [ref=e31]:
+            - generic [ref=e32]: 🗺️
+            - generic [ref=e33]:
+              - text: Указания за път
+              - emphasis [ref=e34]: (Wegbeschreibung)
+      - button "Да започнем! Los geht's! →" [ref=e35] [cursor=pointer]:
+        - text: Да започнем! Los geht's!
+        - generic [ref=e36]: →
+      - paragraph [ref=e37]: Кликни на всяка немска дума, за да я чуеш!
+  - contentinfo [ref=e38]:
+    - paragraph [ref=e39]: "Lektion 6: Wie geht's dir? | Made for German learners"

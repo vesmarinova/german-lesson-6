@@ -1,0 +1,77 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - 'heading "Lesson 6: How are you?" [level=1] [ref=e40]':
+      - generic [ref=e41]: "Lesson 6: How are you?"
+  - navigation [ref=e69]:
+    - generic [ref=e70]:
+      - button "start" [ref=e71] [cursor=pointer]:
+        - generic [ref=e73]: start
+      - button "places" [ref=e74] [cursor=pointer]:
+        - generic [ref=e76]: places
+      - button "Body" [ref=e77] [cursor=pointer]:
+        - generic [ref=e79]: Body
+      - button "dialog" [ref=e80] [cursor=pointer]:
+        - generic [ref=e82]: dialog
+      - button "song" [ref=e83] [cursor=pointer]:
+        - generic [ref=e85]: song
+      - button "Want" [ref=e86] [cursor=pointer]:
+        - generic [ref=e88]: Want
+      - button "Away" [ref=e89] [cursor=pointer]:
+        - generic [ref=e91]: Away
+      - button "Games" [active] [ref=e92] [cursor=pointer]:
+        - generic [ref=e94]: Games
+  - main [ref=e6]:
+    - generic [ref=e188]:
+      - heading "Games" [level=2] [ref=e189]:
+        - generic [ref=e190]: Games
+      - paragraph [ref=e191]:
+        - generic [ref=e192]: Check this!
+      - generic [ref=e194]:
+        - generic [ref=e196]: "Общо звезди:"
+        - generic [ref=e198]: 0 / 15
+      - generic [ref=e199]:
+        - generic [ref=e200] [cursor=pointer]:
+          - generic [ref=e202]: 🎯
+          - heading "Vocabulary Match" [level=3] [ref=e203]:
+            - generic [ref=e204]: Vocabulary Match
+          - paragraph [ref=e205]:
+            - generic [ref=e206]: Свържи немската дума с превода
+        - generic [ref=e207] [cursor=pointer]:
+          - generic [ref=e209]: 🦵
+          - heading "Body Parts Quiz" [level=3] [ref=e210]:
+            - generic [ref=e211]: Body Parts Quiz
+          - paragraph [ref=e212]:
+            - generic [ref=e213]: Познай частта на тялото
+        - generic [ref=e214] [cursor=pointer]:
+          - generic [ref=e216]: ✍️
+          - heading "Want to fill in?" [level=3] [ref=e217]:
+            - generic [ref=e218]: Want to fill in?
+          - paragraph [ref=e219]:
+            - generic [ref=e220]: Попълни правилната форма
+        - generic [ref=e221] [cursor=pointer]:
+          - generic [ref=e223]: 👂
+          - heading "Listening Challenge" [level=3] [ref=e224]:
+            - generic [ref=e225]: Listening Challenge
+          - paragraph [ref=e226]:
+            - generic [ref=e227]: Чуй и избери отговора
+        - generic [ref=e228] [cursor=pointer]:
+          - generic [ref=e230]: 🗺️
+          - heading "Direction Navigator" [level=3] [ref=e231]:
+            - generic [ref=e232]: Direction Navigator
+          - paragraph [ref=e233]:
+            - generic [ref=e234]: Следвай указанията
+      - generic [ref=e235]:
+        - heading "How to play:" [level=3] [ref=e236]:
+          - generic [ref=e237]: "How to play:"
+        - list [ref=e238]:
+          - listitem [ref=e239]:
+            - generic [ref=e240]: 10 steps to the game
+          - listitem [ref=e241]:
+            - generic [ref=e242]: 10 points to the advantage
+          - listitem [ref=e243]:
+            - generic [ref=e244]: Bonus points before Verni отговори
+          - listitem [ref=e245]:
+            - generic [ref=e246]: ★ = 60+ numbers, ★★ = 80+ numbers, ★★★ = 95+ numbers
+  - contentinfo [ref=e38]:
+    - paragraph [ref=e39]:
+      - generic [ref=e67]: "Lesson 6: How are you? | Made for German learners"
